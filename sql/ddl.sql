@@ -90,6 +90,12 @@ USING GIST (geom);
 -- respuesta que ya da idx_recorridos_paradas_tramo_geography por la misma
 -- razón. Se conservan los dos: el geométrico sigue sirviendo al filtro por caja
 -- del listado, que compara cajas en grados.
+--
+-- Esa búsqueda dejó de elegir sus candidatas por este índice: ahora las elige
+-- en plano contra un corredor ya armado, con el índice geométrico, porque la
+-- distancia exacta en geography contra cada recorrido cercano se llevaba la
+-- mitad de la consulta (ver find_similar_lines.sql). Se conserva para cualquier
+-- otro filtro en metros sobre los trazados.
 CREATE INDEX idx_recorridos_geom_geography
 ON vialis.recorridos
 USING GIST ((geom::geography));
